@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>dev.jrace</groupId>
+    <artifactId>jrace-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>jrace-programs</artifactId>
+  <name>JRace evaluation programs</name>
+  <description>
+    Hand-written programs with known answers (suite.ok / suite.bad) and
+    overhead workloads (bench). No dependency on JRace: they are plain Java
+    programs that the agent instruments from the outside.
+  </description>
+
+  <build>
+    <finalName>jrace-programs</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <outputDirectory>${project.basedir}/../dist</outputDirectory>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

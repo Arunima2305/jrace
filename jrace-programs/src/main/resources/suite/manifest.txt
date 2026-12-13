@@ -1,0 +1,58 @@
+# JRace correctness suite: the known answer for every program.
+#   clean <class>          correctly synchronized; JRace must report nothing
+#   race  <class> <field>  one synchronization removed; JRace must report a race on <field>
+# Each pair differs only in the synchronization that was removed.
+
+clean suite.ok.SyncBlockCounter
+race  suite.bad.SyncBlockCounter          suite.bad.SyncBlockCounter.count
+
+clean suite.ok.SyncMethodCounter
+race  suite.bad.SyncMethodCounter         suite.bad.SyncMethodCounter.count
+
+clean suite.ok.StaticSyncCounter
+race  suite.bad.StaticSyncCounter         suite.bad.StaticSyncCounter.total
+
+clean suite.ok.VolatilePublish
+race  suite.bad.VolatilePublish           suite.bad.VolatilePublish.data
+
+clean suite.ok.VolatileLongPublish
+race  suite.bad.VolatileLongPublish       suite.bad.VolatileLongPublish.value
+
+clean suite.ok.StartPublish
+race  suite.bad.StartPublish              suite.bad.StartPublish.config
+
+clean suite.ok.JoinCollect
+race  suite.bad.JoinCollect               suite.bad.JoinCollect.result
+
+clean suite.ok.ReentrantLockCounter
+race  suite.bad.ReentrantLockCounter      suite.bad.ReentrantLockCounter.count
+
+clean suite.ok.TryLockCounter
+race  suite.bad.TryLockCounter            suite.bad.TryLockCounter.count
+
+clean suite.ok.WaitNotifyHandoff
+race  suite.bad.WaitNotifyHandoff         suite.bad.WaitNotifyHandoff.item
+
+clean suite.ok.NestedLocks
+race  suite.bad.NestedLocks               suite.bad.NestedLocks.shared
+
+clean suite.ok.ReentrantMonitor
+race  suite.bad.ReentrantMonitor          suite.bad.ReentrantMonitor.count
+
+clean suite.ok.ThreadSubclass
+race  suite.bad.ThreadSubclass            suite.bad.ThreadSubclass$Worker.result
+
+clean suite.ok.ExceptionInSyncMethod
+race  suite.bad.ExceptionInSyncMethod     suite.bad.ExceptionInSyncMethod.count
+
+clean suite.ok.ReadSharedThenWrite
+race  suite.bad.ReadSharedThenWrite       suite.bad.ReadSharedThenWrite.config
+
+clean suite.ok.HandOffChain
+race  suite.bad.HandOffChain              suite.bad.HandOffChain.data
+
+clean suite.ok.LongDoubleFields
+race  suite.bad.LongDoubleFields          suite.bad.LongDoubleFields.total
+
+clean suite.ok.InheritedField
+race  suite.bad.InheritedField            suite.bad.InheritedField$Base.value

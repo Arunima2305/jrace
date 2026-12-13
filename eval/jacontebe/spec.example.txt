@@ -1,0 +1,16 @@
+# Example spec for `java -jar dist/jrace.jar detect --spec eval/jacontebe/spec.example.txt --runs 10`
+#
+# It drives the real-bug harness with programs from this repository, so the
+# harness can be tried before the JaConTeBe reproducers are set up. Copy it to
+# spec.txt and replace these lines with one line per JaConTeBe bug.
+#
+# Format (fields separated by '|'):
+#   id | category | expected field | classpath (';'-separated, relative to this file) | main class and args | include patterns | extra JVM args (optional)
+#
+# category: race (evaluated), or deadlock / atomicity / other (listed, not run).
+# expected field: the racing field named in the bug report, as JRace prints it:
+#   fully.qualified.Class.field   (nested classes use $, e.g. a.b.Outer$Inner.field)
+
+demo-counter   | race     | suite.bad.SyncBlockCounter.count     | ../../dist/jrace-programs.jar | suite.bad.SyncBlockCounter | suite.*
+demo-publish  | race     | suite.bad.VolatilePublish.data       | ../../dist/jrace-programs.jar | suite.bad.VolatilePublish  | suite.*
+demo-deadlock | deadlock |                                      |                               |                            |

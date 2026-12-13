@@ -1,0 +1,4 @@
+id,category,field,runs,detected_runs,max_races_reported,may_have_false_alarms
+demo-counter,race,suite.bad.SyncBlockCounter.count,3,3,3,false
+demo-publish,race,suite.bad.VolatilePublish.data,3,3,2,false
+demo-deadlock,deadlock,,0,0,0,
